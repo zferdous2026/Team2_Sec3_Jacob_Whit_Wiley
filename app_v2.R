@@ -214,6 +214,9 @@ app_css <- "
                 background: rgba(255,255,255,0.04); border: 1px solid rgba(242,169,0,0.25);
                 border-radius: 18px; backdrop-filter: blur(6px); box-shadow: 0 20px 60px rgba(0,0,0,0.45);
                 font-size: 17px; line-height: 1.7; }
+  .about-card { max-height: calc(100vh - 220px); overflow-y: auto; }
+  .about-card p { margin-bottom: 16px; }
+  .about-card p:last-child { margin-bottom: 0; }
   .about-card a { color: #f2a900; }
   .about-card ul { margin-bottom: 6px; }
   .about-card .guide { columns: 2; column-gap: 40px; }
@@ -384,11 +387,29 @@ ui <- navbarPage(
                            div(class = "reveal d4",
                                actionButton("start", "Start exploring", class = "btn-start")))),
                    
-                   # ----- SLIDE 2: ABOUT (left blank for now) -----
+                   # ----- SLIDE 2: ABOUT -----
                    div(class = "slide slide-about",
-                       div(class = "slide-big reveal d1", "What is Mining Metrics?"),
+                       div(class = "slide-big reveal d1", "About"),
                        div(class = "about-card reveal d2",
-                           p(""))),
+                           p("Mining Metrics explores the relationship between coal mining activity and county-level
+                       economic conditions throughout the United States. Our app is designed to support the
+                       analysis of regional economic indicators in counties with and without coal mines. Through
+                       an interactive map, users can examine geographic patterns in economic indicators such as
+                       GDP, median household income, and unemployment rates. Additional graphs and analytical
+                       tools allow users to compare the economic performance of coal-producing counties against
+                       national averages and conduct direct comparisons between individual counties. By
+                       integrating geographic and economic data into one accessible platform, we aim to make
+                       complex relationships more visible, allowing users to identify patterns, examine regional
+                       disparities, and explore the potential existence of the paradox of plenty."),
+                           p("Beyond visualizing economic data, Mining Metrics aims to provide a foundation for further
+                       research into the factors influencing economic conditions in coal-producing communities.
+                       By highlighting differences in economic performance across counties, our platform
+                       encourages users to investigate potential explanations for these disparities, including
+                       the relationship between natural resource extraction and regional economic development.
+                       Rather than drawing definitive conclusions or establishing causation, our goal is to
+                       generate meaningful research questions, support data-driven analysis, and contribute to a
+                       broader understanding of why economic outcomes may differ between resource-rich
+                       communities and other regions."))),
                    
                    # ----- SLIDE 3: TEAM -----
                    div(class = "slide slide-team",
