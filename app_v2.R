@@ -393,15 +393,8 @@ ui <- navbarPage(
                        div(class = "about-card reveal d2",
                            p("Mining Metrics explores the relationship between coal mining activity and county-level
                        economic conditions throughout the United States. Our app is designed to support the
-                       analysis of regional economic indicators in counties with and without coal mines. Through
-                       an interactive map, users can examine geographic patterns in economic indicators such as
-                       GDP, median household income, and unemployment rates. Additional graphs and analytical
-                       tools allow users to compare the economic performance of coal-producing counties against
-                       national averages and conduct direct comparisons between individual counties. By
-                       integrating geographic and economic data into one accessible platform, we aim to make
-                       complex relationships more visible, allowing users to identify patterns, examine regional
-                       disparities, and explore the potential existence of the paradox of plenty."),
-                           p("Beyond visualizing economic data, Mining Metrics aims to provide a foundation for further
+                       analysis of regional economic indicators in counties with and without coal mines.
+                       Beyond visualizing economic data, Mining Metrics aims to provide a foundation for further
                        research into the factors influencing economic conditions in coal-producing communities.
                        By highlighting differences in economic performance across counties, our platform
                        encourages users to investigate potential explanations for these disparities, including
@@ -409,7 +402,15 @@ ui <- navbarPage(
                        Rather than drawing definitive conclusions or establishing causation, our goal is to
                        generate meaningful research questions, support data-driven analysis, and contribute to a
                        broader understanding of why economic outcomes may differ between resource-rich
-                       communities and other regions."))),
+                       communities and other regions."),
+                           p(strong("Limitations:")),
+                           tags$ul(
+                             tags$li(strong("Correlation, not causation:"), " Because many coal-producing counties are
+                              rural, factors such as education, population age, and distance from urban centers
+                              may contribute to the economic differences shown."),
+                             tags$li(strong("Fixed mine status:"), " Trends from 2001 to 2023 treat today's
+                              coal-producing counties as consistent over time, so they do not capture the effects
+                              of mines opening or closing during that period.")))),
                    
                    # ----- SLIDE 3: TEAM -----
                    div(class = "slide slide-team",
@@ -580,7 +581,8 @@ server <- function(input, output, session) {
   output$indicators_graph <- renderPlot({
     ggplot(all_indicators, aes(coal_status, value, fill = coal_status)) +
       geom_col() +
-      facet_wrap(~indicator, scales = "free_y", nrow = 1) +
+      facet_wrap(~indicator, scales = "free_y", nrow = 2,
+                 labeller = label_wrap_gen(width = 22)) +   # 2x2 grid and wrapped panel titles so none get cut off
       scale_fill_manual(values = coal_colors) +
       labs(title = "Economic indicators by coal status, 2023",
            subtitle = "Median county in each group",
@@ -709,7 +711,8 @@ server <- function(input, output, session) {
     
     ggplot(compare_long, aes(who, value, fill = who)) +
       geom_col() +
-      facet_wrap(~indicator, scales = "free_y", nrow = 1) +
+      facet_wrap(~indicator, scales = "free_y", nrow = 2,
+                 labeller = label_wrap_gen(width = 22)) +
       scale_fill_manual(values = compare_colors,
                         labels = c(paste0(a$county_name, ", ", a$state),
                                    paste0(b$county_name, ", ", b$state),
