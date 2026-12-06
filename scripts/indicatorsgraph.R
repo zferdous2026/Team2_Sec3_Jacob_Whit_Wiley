@@ -39,3 +39,4 @@ indicators_graph <- ggplot(all_indicators, aes(coal_status, value, fill = coal_s
 ggsave("analysis/indicators_by_coal_status.png", indicators_graph, width = 10, height = 5)
 
 indicators_graph
+
